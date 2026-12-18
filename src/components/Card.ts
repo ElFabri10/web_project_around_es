@@ -1,21 +1,38 @@
+import type { CardData } from "../utils/Types.js";
+
 type HandleCardClick = (data: CardData) => void;
+type HandleLikeClick = (_id: string, isLiked: boolean) => void;
+type HandleDeleteClick = (card: Card) => void;
 
 export class Card {
     private name: string;
     private link: string;
+    private isLiked: boolean;
+    private _id: string;
+    private owner: string;
+    private cardData: CardData;
     private templateSelector: string;
     private handleCardClick: HandleCardClick;
+    private handleLikeClick: HandleLikeClick;
+    private handleDeleteClick: HandleDeleteClick;
 
     private element!: HTMLElement;
     private imageElement!: HTMLImageElement;
     private likeButton!: HTMLButtonElement;
     private deleteButton!: HTMLButtonElement;
 
-    constructor (cardData: CardData, templateSelector: string, handleCardClick: (data: CardData) => void){
+    constructor (cardData: CardData, templateSelector: string, handleCardClick: HandleCardClick,
+handleLikeClick: HandleLikeClick, handleDeleteClick: HandleDeleteClick,){
     this.name = cardData.name;
     this.link = cardData.link;
+    this.isLiked = cardData.isLiked;
+    this._id = cardData._id;
+    this.owner = cardData.owner;
+    this.cardData = cardData;
     this.templateSelector = templateSelector;
     this.handleCardClick = handleCardClick;
+    this.handleLikeClick = handleLikeClick;
+    this.handleDeleteClick = handleDeleteClick;
 
     }
 
@@ -31,22 +48,30 @@ export class Card {
     const titleElement = this.element.querySelector(".card__title") as HTMLElement;
     this.imageElement = this.element.querySelector(".card__image") as HTMLImageElement;
     this.likeButton = this.element.querySelector(".card__like-button") as HTMLButtonElement;
+    this.likeButton.classList.toggle("card__like-button_is-active", this.isLiked);
     this.deleteButton = this.element.querySelector(".card__delete-button") as HTMLButtonElement;
 
     titleElement.textContent = this.name;
     this.imageElement.src = this.link;
     this.imageElement.alt = this.name;
-    
+        
 
     this._setEventListeners();
 
     return this.element;
     }
 
+    public setLikeState(isLiked: boolean): void {
+        this.cardData.isLiked = isLiked;
+        this.isLiked = isLiked;
+        this.likeButton.classList.toggle("card__like-button_is-active", this.isLiked);
+    }
+
+
     private _setEventListeners(): void {
     this.imageElement.addEventListener('click', () => {
-    this.handleCardClick({name: this.name, link: this.link});
-     });
+    this.handleCardClick(this.cardData);
+});
 
      this.likeButton.addEventListener('click', () => {
     this._handleLikeClick();
@@ -58,18 +83,28 @@ export class Card {
     }
 
     private _handleLikeClick(): void {
-        this.likeButton.classList.toggle("card__like-button_is-active");
+        this.handleLikeClick(this._id, this.isLiked);
+
     }
 
     private _handleDeleteClick(): void {
-        this.element.remove();
+        this.handleDeleteClick(this);
+    }
+
+    public getId(): string {
+    return this._id;
+}
+
+    public removeCard(): void {
+    this.element.remove();
+}
+
+    public hideDeleteButton(): void {
+        this.deleteButton.remove();
     }
     
      
 }
 
-export interface CardData{
-    name: string;
-    link: string;
-}
+
 

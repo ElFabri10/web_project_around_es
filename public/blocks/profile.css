@@ -43,13 +43,13 @@
   border-radius: 50%;
   object-fit: cover;
   background-position: center;
-  margin-right: 29px;
+  
 }
 
 .profile__add-button {
   width: 150px;
   height: 50px;
-  background: transparent url("../images/add-icon.svg") center no-repeat;
+  background: transparent url("../images/Vector.png") center no-repeat;
   background-size: 22px;
   border-radius: 2px;
   border: 2px solid #fff;
@@ -64,7 +64,7 @@
 .profile__edit-button {
   width: 24px;
   height: 24px;
-  background: transparent url("../images/edit-icon.svg") center no-repeat;
+  background: transparent url("../images/Vector.png") center no-repeat;
   background-size: 10px 10px;
   border: 1px solid #fff;
   grid-area: button;
@@ -76,6 +76,34 @@
 
 .profile__edit-button:hover {
   opacity: 0.6;
+}
+
+.profile__avatar-container {
+  position: relative;
+  width: 120px;        /* mismo tamaño que .profile__image */
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;    /* recorta el fondo oscuro con la forma redonda */
+  flex-shrink: 0;
+  margin-right: 29px;
+}
+
+.profile__avatar-edit {
+  position: absolute;
+  inset: 0;            /* cubre toda la imagen */
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.8) url("../images/Vector.png") center no-repeat;
+  background-size: 26px 26px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.profile__avatar-container:hover .profile__avatar-edit {
+  opacity: 1;
 }
 
 @media screen and (max-width: 959px) {

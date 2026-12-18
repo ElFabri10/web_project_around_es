@@ -52,7 +52,7 @@
 .popup__content {
   max-width: 430px;
   width: 100%;
-  min-height: 323px;
+  min-height: 0px;
   background-color: #fff;
   border-radius: 10px;
   position: relative;
@@ -132,7 +132,7 @@
 
 .popup__button_disabled{
   cursor: not-allowed;
-  background-color: #FFFFFF;
+  background-color: #000000;
   color: #CCCCCC;
 }
 

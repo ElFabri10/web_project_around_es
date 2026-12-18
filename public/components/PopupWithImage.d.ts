@@ -1,5 +1,5 @@
 import { Popup } from "./Popup.js";
-import type { CardData } from "./Card.js";
+import type { CardData } from "../utils/Types.js";
 export declare class PopupWithImage extends Popup {
     open(data?: CardData): void;
 }

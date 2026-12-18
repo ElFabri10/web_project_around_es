@@ -1,3 +1,5 @@
+import type { CardData } from "../utils/Types.js";
+
 export interface SectionConfig<T> {
     items: T[];
     renderer: (item: T) => void;

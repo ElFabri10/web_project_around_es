@@ -1,0 +1,1 @@
+{"version":3,"file":"PopupWithConfirmation.d.ts","sourceRoot":"","sources":["../../src/components/PopupWithConfirmation.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,KAAK,EAAE,MAAM,YAAY,CAAC;AAEnC,KAAK,aAAa,GAAG,MAAM,IAAI,CAAC;AAEhC,qBAAa,qBAAsB,SAAQ,KAAK;IAC5C,OAAO,CAAC,aAAa,CAA8B;IAE5C,gBAAgB,CAAC,MAAM,EAAE,aAAa,GAAG,IAAI,CAEnD;IAEM,iBAAiB,IAAI,IAAI,CAQ/B;CACJ"}
